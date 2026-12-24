@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"start":"node --env-file-if-exists=.env server.js","demo":"node server.js --demo","test":"node --test"}}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusDrive · ABES</title><link rel="stylesheet" href="/style.css">
+<header><strong><i>◈</i> CampusDrive</strong><span id="identity">ABES Engineering College</span></header>
+<main>
+<section id="welcome">
+<article><small>ABES &nbsp; / &nbsp; CAMPUS CLOUD</small>
+<h1>One place for<br>your club’s <em>files.</em></h1>
+<p>Keep project documents together, recover earlier versions and share files with a time limit.</p>
+<svg viewBox="0 0 420 180" width="100%" aria-hidden="true"><g transform="translate(90 24) rotate(-8 100 60)">
+<path fill="#157463" d="M0 120V15Q0 0 15 0H80L102 23H215Q230 23 230 38V120Z"/>
+<rect x="25" y="19" width="183" height="114" rx="8" fill="#b9d6fc" transform="rotate(14 120 70)"/>
+<rect x="14" y="31" width="196" height="110" rx="8" fill="white"/>
+<path fill="#53d4ae" d="M0 128L-10 61Q-12 46 3 46H220Q233 46 235 61L244 128Q246 143 230 143H16Q2 143 0 128"/>
+<path stroke="#123e39" stroke-width="6" d="M121 115V74M103 92L121 74L139 92" fill="none"/></g></svg></article>
+<form id="auth"><h2>Workspace access</h2>
+<select id="mode" aria-label="Access mode"><option value="create">Create workspace</option><option value="join">Join with invite</option><option value="login">Sign in</option></select>
+<label><span id="promptText">Workspace name</span><input id="workspace" required placeholder="Robotics Club"></label>
+<label>Username<input id="username" required autocomplete="username"></label>
+<label>Password<input id="password" type="password" required minlength="8" placeholder="At least 8 characters"></label>
+<button>Continue →</button></form></section>
+<section id="vault" hidden>
+<div class="row"><h1 id="heading"></h1><button id="logout" class="light">Sign out</button></div>
+<p id="notice"></p>
+<div class="grid"><aside><small>STORAGE</small><h2 id="usage"></h2><progress id="meter"></progress><p id="remaining"></p>
+<svg id="chart" viewBox="0 0 210 66"></svg><p>Usage by activity · last 30 events</p>
+<hr><p>Save your workspace ID for sign-in</p><input readonly id="wid" aria-label="Workspace ID"><button class="light" id="copyId">Copy ID</button><button hidden id="invite">Copy invite</button></aside>
+<article><div class="row"><button id="filesTab">Files</button><button class="light" id="eventsTab">Activity</button><button class="light" id="refresh">↻ Refresh</button></div>
+<div id="upload"><input hidden id="pick" type="file" accept=".pdf,.png,.jpg,.docx"><button id="choose">↑ &nbsp; Upload file</button><p>PDF, PNG, JPG or DOCX · Same name adds a version</p></div>
+<div id="list"></div></article></div></section>
+</main><dialog id="modal"><button id="closeModal" class="light">Close</button><div id="content"></div></dialog>
+<div id="toast" hidden role="status"></div><script type="module" src="/app.js"></script></html>

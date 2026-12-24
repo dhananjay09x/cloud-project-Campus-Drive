@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: campusdrive-2500321530064
+    runtime: node
+    plan: free
+    autoDeploy: false
+    buildCommand: node --version
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
