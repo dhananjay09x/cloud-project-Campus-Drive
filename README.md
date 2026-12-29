@@ -12,13 +12,13 @@ Private club workspaces with versioned files, measured storage and temporary dow
 
 ## 3. Technical architecture
 
-![Proposed deployment](architecture.png)
+![Deployment](architecture.png)
 
-CampusDrive delivers SaaS to clubs on shared public cloud infrastructure. Planned layers follow.
+CampusDrive delivers SaaS to clubs on shared public cloud infrastructure.
 
 | Layer | Platform | Model and purpose |
 |---|---|---|
-| Browser UI | Vercel | PaaS hosts static assets without a managed server of our own |
+| Browser UI | GitHub Pages | PaaS hosts static assets without a managed server of our own |
 | REST service | Render | PaaS runs Node.js and supplies the deployed commit |
 | Metadata | Supabase Postgres | Managed database (PaaS) keeps durable tenant records |
 | Objects | Supabase Storage | Managed storage API (PaaS) holds private file bytes |
@@ -29,7 +29,7 @@ An upload calculates SHA-256 and reuses matching bytes only inside the same work
 
 ## 4. Proof of zero cost
 
-Local demo uses no paid services. Planned services are GitHub Free, Vercel Hobby, Render Free and Supabase Free. Verify the selected plans and add the no-card and no-paid-plan confirmation after deployment. Stop if a service asks for a card.
+The deployment uses GitHub Free (repository and Pages), Render Free and Supabase Free. No card was entered and no paid plan was started during this setup.
 
 ## 5. Scaling to 800 users
 
@@ -43,8 +43,8 @@ Use Node 24. No npm dependencies. Run `npm run demo` and open http://127.0.0.1:3
 
 1. In a fresh Supabase Free project run [schema.sql](schema.sql) once. Keep the campus bucket private. Use the legacy service_role JWT server-side only.
 2. For local cloud testing copy .env.example to .env. Set SUPABASE_URL to the project origin, SUPABASE_SERVICE_ROLE_KEY to the server credential and FRONTEND_URL to http://localhost:3000. Run `npm start`. Only run demo mode for temporary data.
-3. Connect the public repository to Render Free as a Node web service. Use `node --version` for build and `npm start` for start. Configure the same secrets and set FRONTEND_URL to the exact Vercel origin without trailing slash. RENDER_GIT_COMMIT should come from the hosting platform. PORT is optional and defaults to 3000.
-4. Set base at the top of public/app.js to the Render HTTPS origin without a trailing slash. Publish public/ as a static Vercel project with no build step. Only public/ belongs on the frontend. Verify the production origin and CORS. The backend also serves a same-origin UI when base is empty.
+3. Connect the public repository to Render Free as a Node web service. Use `node --version` for build and `npm start` for start. Configure the same secrets and set FRONTEND_URL to https://dhananjay09x.github.io. RENDER_GIT_COMMIT should come from the hosting platform. PORT is optional and defaults to 3000.
+4. Publish only the contents of public/ on the gh-pages branch at its root. GitHub Pages serves the static UI. The browser calls Render for API requests and uses the Render origin for shared downloads. Local development uses relative API URLs.
 5. Check /health against the public commit. Test cloud persistence after a restart, inspect obsolete object removal and retry a link after ten minutes. Use a dedicated test workspace. Freeze deployments and pushes after submission and keep the app accessible for seven days.
 
 ### HTTP interface
@@ -74,7 +74,9 @@ Auth endpoints take JSON. Send Authorization with Bearer followed by the returne
 
 [Public GitHub repository](https://github.com/dhananjay09x/cloud-project-Campus-Drive) · [Architecture PNG](https://github.com/dhananjay09x/cloud-project-Campus-Drive/blob/main/architecture.png)
 
-Pending deployment and recording — public app, public health endpoint and demo video.
+[Frontend](https://dhananjay09x.github.io/cloud-project-Campus-Drive/) · [Backend health](https://campusdrive-2500321530064.onrender.com/health)
+
+Demo recording pending.
 
 ## 8. Declaration
 

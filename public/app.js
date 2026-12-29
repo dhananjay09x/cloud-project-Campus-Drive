@@ -1,4 +1,4 @@
-const base='' // Set to the Render origin for a separate frontend.
+const base=location.origin==='https://dhananjay09x.github.io' ? 'https://campusdrive-2500321530064.onrender.com' : ''
 const $=id=>document.getElementById(id)
 let token=sessionStorage.token||'', state, activity=false, timer, preview
 function notify(message){
